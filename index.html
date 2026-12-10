@@ -65,11 +65,12 @@ footer{background:var(--navy);color:#c9d3ee;padding-block:28px;font-size:15px}
 footer a{color:var(--amber)}
 .back{display:inline-block;margin-bottom:18px;font-weight:600;text-decoration:none}
 @media(max-width:760px){.hero .wrap,.story{grid-template-columns:minmax(0,1fr)}.globe{max-width:360px;margin:0 auto}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.btn.ghost{margin:10px 0 0}}
+.brand{white-space:nowrap}@media(max-width:760px){.brand{font-size:15px;letter-spacing:.1em;gap:8px}.brand img{width:34px;height:34px}}
 </style>
 
 <header><div class="wrap bar">
   <a class="brand" href="#home"><img src="globe-spin.gif" alt="">Chris Fisher <b>Travels</b></a>
-  <nav id="nav"><a href="#home">Home</a><a href="#places">Places</a><a href="#vietnam">Vietnam</a><a href="#future">What's next</a><a href="#about">About</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#places">Places</a><a href="#vietnam">Vietnam</a><a href="#hangouts">Hangouts</a><a href="#skipit">Skip it</a><a href="#future">What's next</a><a href="#about">About</a></nav>
 </div></header>
 
 <div class="page" id="p-home">
@@ -132,6 +133,23 @@ footer a{color:var(--amber)}
   </div>
 </div></section></div>
 
+<div class="page" id="p-hangouts"><section><div class="wrap">
+  <h2>Where to hang out</h2>
+  <p class="sub">Forget the rooftop bars with a DJ and a $12 cocktail. These are the places where you actually meet people, make friends for life and end up staying three hours longer than you planned.</p>
+  <div class="places">
+    <div class="place"><span class="tag">Da Nang</span><b>Aussie Bistro</b><span>Where my crew of Aussies and I end up. Walk in alone, walk out with friends for life and a strong opinion about cricket.</span></div>
+    <div class="place soon"><span class="tag">Da Nang</span><b>More coming</b><span>I'm working through the list. Somebody has to.</span></div>
+  </div>
+</div></section></div>
+
+<div class="page" id="p-skipit"><section><div class="wrap">
+  <h2>Skip it</h2>
+  <p class="sub">Not every place deserves a 10-minute video of someone saying "this is amazing" with their mouth full. Here's what to skip and what to do instead.</p>
+  <div class="places">
+    <div class="place soon"><span class="tag">Coming soon</span><b>Tourist traps 101</b><span>How to spot the overpriced, the overhyped and the stuff only the brochure loves.</span></div>
+  </div>
+</div></section></div>
+
 <div class="page" id="p-future"><section><div class="wrap">
   <h2>What's next</h2>
   <p class="sub">I stay a year or two in each place, long enough to stop being a tourist and start complaining about the local traffic like everyone else. Here's the plan before I land back in Puerto Rico.</p>
@@ -159,7 +177,7 @@ footer a{color:var(--amber)}
 
 <script>
 {
-const pages=['home','places','vietnam','future','about'];
+const pages=['home','places','vietnam','hangouts','skipit','future','about'];
 const show=()=>{const h=(location.hash||'#home').slice(1);const id=pages.includes(h)?h:'home';
   pages.forEach(p=>document.getElementById('p-'+p).classList.toggle('on',p===id));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
