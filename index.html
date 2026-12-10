@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="logo.png">
+</head>
+<body>
+<title>Chris Fisher Travels</title>
+<meta name="claude:search" content="A personal travel website for Chris Fisher Travels: an American living lean in Da Nang, Vietnam, sharing walks, real costs and stories from every place he has lived, from Chicago and Puerto Rico to Vietnam, plus where he is headed next. Cobalt-blue travel blog with a spinning globe, beach photos and place pages.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Pacifico&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel journal
+   IDEA a passport of places: each home is a page you can flip to
+   PICTURE spinning-globe route animation in a navy hero, then Chris's own beach photos
+   COLOUR navy ground for hero, cream page, cobalt links, amber accent
+   TYPE Pacifico for the name, Oswald for headings, Inter for text
+   LAYOUT hero split (words left, globe right), stacks on phone */
+:root{color-scheme:light;--navy:#0a1f4d;--cobalt:#0047ab;--amber:#ffb547;--cream:#f6f3ec;--ink:#14213d;--mute:#56607a;--card:#ffffff;--edge:#dfe3ec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cobalt)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:22px Pacifico,cursive}
+.brand img{width:44px;height:44px;border-radius:50%}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#dbe4ff;text-decoration:none;font:600 15px Inter;padding:8px 12px;border-radius:20px}
+nav a:hover,nav a.on{background:rgba(255,255,255,.12);color:#fff}
+.hero{background:var(--navy);color:#fff;padding-block:clamp(28px,5vw,64px) clamp(36px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kicker{font:600 14px Inter;color:var(--amber);margin:0 0 10px}
+h1{font:700 clamp(40px,6vw,72px)/1.02 Oswald,sans-serif;letter-spacing:-.01em;margin:0}
+h1 span{color:var(--amber)}
+.hero p.lead{font-size:19px;color:#d6def3;max-width:34em;margin:18px 0 26px}
+.btn{display:inline-block;background:var(--amber);color:var(--navy);font:700 16px Inter;padding:13px 22px;border-radius:28px;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35);margin-left:8px}
+.globe{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#0a1f4d}
+.globe video{width:100%;height:100%;object-fit:cover;display:block}
+section{padding-block:clamp(32px,5vw,64px)}
+h2{font:700 clamp(28px,3.4vw,40px)/1.1 Oswald,sans-serif;margin:0 0 14px;color:var(--navy)}
+.sub{color:var(--mute);margin:0 0 26px;max-width:46em}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.place{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px}
+.place:hover{border-color:var(--cobalt)}
+.place b{font:700 22px Oswald;color:var(--navy)}
+.tag{font:600 13px Inter;color:var(--cobalt)}
+.place.soon{opacity:.75}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.story img{width:100%;border-radius:12px;display:block}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:22px}
+.fact{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:14px}
+.fact small{display:block;color:var(--mute);font-size:13px}
+.fact strong{font:700 20px Oswald;color:var(--navy)}
+.route{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.route li{background:var(--card);border:1px solid var(--edge);border-radius:20px;padding:7px 14px;font-weight:600}
+.route li.now{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.route li.next{border-style:dashed;color:var(--mute)}
+.page{display:none}.page.on{display:block}
+footer{background:var(--navy);color:#c9d3ee;padding-block:28px;font-size:15px}
+footer a{color:var(--amber)}
+.back{display:inline-block;margin-bottom:18px;font-weight:600;text-decoration:none}
+@media(max-width:760px){.hero .wrap,.story{grid-template-columns:minmax(0,1fr)}.globe{max-width:360px;margin:0 auto}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.btn.ghost{margin:10px 0 0}}
+</style>
+
+<header><div class="wrap bar">
+  <a class="brand" href="#home"><img src="logo.png" alt="">Chris Fisher Travels</a>
+  <nav id="nav"><a href="#home">Home</a><a href="#places">Places</a><a href="#vietnam">Vietnam</a><a href="#future">What's next</a><a href="#about">About</a></nav>
+</div></header>
+
+<div class="page" id="p-home">
+  <div class="hero"><div class="wrap">
+    <div>
+      <p class="kicker">Now living in Da Nang, Vietnam</p>
+      <h1>Life on <span>the Move</span></h1>
+      <p class="lead">I'm Chris, an American living lean on purpose so I can keep moving. Rome, England, Hawaii, Mexico, Chicago, New York, Florida, Puerto Rico, and now Da Nang. Walks, real costs, and honest tips from every place I've called home.</p>
+      <a class="btn" href="https://www.youtube.com/@chrisfishertravels">Watch on YouTube</a><a class="btn ghost" href="#places">See the places</a>
+    </div>
+    <div class="globe"><video src="globe.mp4" autoplay muted loop playsinline aria-label="Spinning globe tracing Chris's route"></video></div>
+  </div></div>
+  <section><div class="wrap">
+    <h2>Da Nang, right now</h2>
+    <p class="sub">The beach is a short walk from my apartment. These are from my own walks along it.</p>
+    <div class="photos">
+      <img src="beach-sunset-palms.jpg" alt="Sunset under the palms, Da Nang beach">
+      <img src="beach-umbrellas.jpg" alt="Kicking back under the umbrellas">
+      <img src="beach-mountains.jpg" alt="Empty beach with mountains behind">
+      <img src="beach-volleyball-skyline.jpg" alt="Beach volleyball below the Da Nang skyline">
+      <img src="beach-huts.jpg" alt="Thatched beach huts">
+      <img src="beach-skyline-walk.jpg" alt="Walking the beach toward the city">
+    </div>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <h2>How I ended up here</h2>
+    <p class="sub">I was living in Toa Baja, Puerto Rico, watching YouTube videos of an American walking around Da Nang. Not long after, I was living here. Now I make my own videos, so maybe someone else gets the same idea.</p>
+    <a class="btn" href="#about" style="background:var(--cobalt);color:#fff">Read my story</a>
+  </div></section>
+</div>
+
+<div class="page" id="p-places"><section><div class="wrap">
+  <h2>Places I've called home</h2>
+  <p class="sub">Each place gets its own page as the photos and videos come in. Vietnam is first, since that's where I am.</p>
+  <div class="places">
+    <a class="place" href="#vietnam"><span class="tag">Now</span><b>Da Nang, Vietnam</b><span>Beaches, street life, and a cost of living that still surprises me.</span></a>
+    <div class="place soon"><span class="tag">Before</span><b>Puerto Rico</b><span>Toa Baja, and where I plan to end up again. Page coming soon.</span></div>
+    <div class="place soon"><span class="tag">Where it started</span><b>Chicago</b><span>Home base for years. Page coming soon.</span></div>
+    <div class="place soon"><span class="tag">Also home</span><b>Florida &amp; New York</b><span>Pages coming soon.</span></div>
+    <div class="place soon"><span class="tag">Years ago</span><b>Rome &amp; England</b><span>Photos are in storage. Pages coming once they're scanned.</span></div>
+    <div class="place soon"><span class="tag">Pacific</span><b>Hawaii &amp; Mexico</b><span>Cabo San Lucas and Huatulco. Pages coming soon.</span></div>
+  </div>
+</div></section></div>
+
+<div class="page" id="p-vietnam"><section><div class="wrap">
+  <a class="back" href="#places">&larr; All places</a>
+  <div class="story">
+    <div>
+      <h2>Da Nang, Vietnam</h2>
+      <p>I rent a tiny one-bedroom close to everything I need, with the best landlord I've ever had. The beach is a short walk away, and most days I get in a walk along it.</p>
+      <p>I came here after watching another American's walking videos while I was living in Puerto Rico. It turned out to be just as good in person.</p>
+      <div class="facts">
+        <div class="fact"><small>My rent</small><strong>~7M VND / month</strong></div>
+        <div class="fact"><small>Getting here</small><strong>e-visa + visa runs</strong></div>
+        <div class="fact"><small>Best part</small><strong>The beach walks</strong></div>
+      </div>
+      <p style="margin-top:22px"><a class="btn" href="https://www.youtube.com/@chrisfishertravels">Watch the apartment tour</a></p>
+    </div>
+    <img src="beach-sunset-palms.jpg" alt="Sunset on the beach in Da Nang">
+  </div>
+</div></section></div>
+
+<div class="page" id="p-future"><section><div class="wrap">
+  <h2>What's next</h2>
+  <p class="sub">I stay a year or two in each place, long enough to really know it. Here's the plan from here, before eventually settling back in Puerto Rico.</p>
+  <ul class="route">
+    <li>Chicago</li><li>Florida</li><li>Puerto Rico</li><li class="now">Da Nang, Vietnam</li>
+    <li class="next">Morocco</li><li class="next">Europe via Gibraltar</li><li class="next">Jordan</li><li class="next">Panama</li><li class="next">Colombia</li><li class="next">Back to Puerto Rico</li>
+  </ul>
+  <p class="sub" style="margin-top:22px">Have a tip for one of these stops? Send it my way.</p>
+</div></section></div>
+
+<div class="page" id="p-about"><section><div class="wrap">
+  <div class="story">
+    <div>
+      <h2>About Chris</h2>
+      <p>I'm an American who's lived all over: Chicago, New York, Florida, Puerto Rico, Hawaii, Italy and England, and now Da Nang, Vietnam. I live lean by choice, which is exactly what lets me keep moving.</p>
+      <p>I started this channel and site the way I ended up in Vietnam: someone else's videos showed me what was possible. If mine do the same for you, that's the whole point.</p>
+      <p><b>Get in touch:</b> <a href="mailto:chrisfishertravels@gmail.com">chrisfishertravels@gmail.com</a></p>
+      <p><a class="btn" href="https://www.youtube.com/@chrisfishertravels">Subscribe on YouTube</a></p>
+    </div>
+    <img src="logo.png" alt="Chris Fisher Travels logo" style="max-width:360px;justify-self:center">
+  </div>
+</div></section></div>
+
+<footer><div class="wrap">Chris Fisher Travels · Da Nang, Vietnam · <a href="https://www.youtube.com/@chrisfishertravels">YouTube</a> · <a href="mailto:chrisfishertravels@gmail.com">chrisfishertravels@gmail.com</a></div></footer>
+
+<script>
+{
+const pages=['home','places','vietnam','future','about'];
+const show=()=>{const h=(location.hash||'#home').slice(1);const id=pages.includes(h)?h:'home';
+  pages.forEach(p=>document.getElementById('p-'+p).classList.toggle('on',p===id));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+  window.scrollTo(0,0);};
+addEventListener('hashchange',show);show();
+}
+</script>
+
+</body>
+</html>
